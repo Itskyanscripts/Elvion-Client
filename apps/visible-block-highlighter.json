@@ -1,0 +1,26 @@
+{
+  "app": "Visible Block Highlighter",
+  "description": "Search and highlight selected block types that are visible and available through supported game APIs.",
+  "supportsMultipleSelection": true,
+  "settings": {
+    "search": { "enabled": true, "placeholder": "Search blocks..." },
+    "selection": { "multiple": true, "showSelectedChips": true, "removeIndividual": true },
+    "display": {
+      "outlineStyle": ["Outline", "Soft Marker", "Corner Brackets"],
+      "opacity": { "min": 10, "max": 100, "default": 85 },
+      "range": { "min": 4, "max": 32, "default": 12, "unit": "blocks" },
+      "showName": true,
+      "showDistance": true
+    },
+    "perBlock": {
+      "customColor": true,
+      "enabledToggle": true,
+      "outlineStyleOverride": true
+    }
+  },
+  "limits": [
+    "No through-wall or hidden-block X-ray.",
+    "No hidden base or stash detection.",
+    "Only highlight blocks that are legitimately visible / exposed and accessible through supported APIs."
+  ]
+}
