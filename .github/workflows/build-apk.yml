@@ -13,7 +13,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Install Android platform
         run: |
-          SDKMANAGER="$(find \"${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools\" -type f -name sdkmanager | head -n 1)"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           test -n "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
