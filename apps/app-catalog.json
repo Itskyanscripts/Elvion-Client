@@ -1,0 +1,12 @@
+{
+  "apps": [
+    { "id": "hud-studio", "name": "HUD Studio", "description": "Arrange supported HUD widgets, scale, colors, and visibility." },
+    { "id": "visual-settings", "name": "Visual Settings", "description": "Configure supported cosmetic visuals, crosshair, hotbar, and menu themes." },
+    { "id": "visible-block-highlighter", "name": "Visible Block Highlighter", "description": "Search and multi-select visible block types for custom highlighting." },
+    { "id": "waypoint-book", "name": "Waypoint Book", "description": "Save and manage manually entered or supported world coordinates." },
+    { "id": "performance-center", "name": "Performance Center", "description": "Choose conservative UI and pack settings for lower-end devices." },
+    { "id": "resource-pack-manager", "name": "Resource Pack Manager", "description": "View Elvion themes and supported pack components." },
+    { "id": "profiles", "name": "Profiles", "description": "Save, rename, duplicate, export, import, and switch configuration profiles." },
+    { "id": "settings", "name": "Settings", "description": "Platform mode, accessibility, input, and reset options." }
+  ]
+}
