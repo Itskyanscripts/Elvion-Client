@@ -1,0 +1,31 @@
+{
+  "name": "Elvion Dark Glass",
+  "colors": {
+    "background": "#090711",
+    "surface": "#11101B",
+    "surfaceRaised": "#1A1828",
+    "border": "#302B45",
+    "accent": "#8B5CF6",
+    "accentSecondary": "#67D5FF",
+    "text": "#F7F4FF",
+    "muted": "#A7A0B8",
+    "success": "#52D69A",
+    "warning": "#F5C66A"
+  },
+  "shape": {
+    "panelRadius": 18,
+    "cardRadius": 14,
+    "buttonRadius": 12,
+    "borderWidth": 1
+  },
+  "motion": {
+    "openCloseMs": 180,
+    "hoverMs": 120,
+    "reducedMotionSupported": true
+  },
+  "effects": {
+    "glassOpacity": 0.82,
+    "glowEnabled": true,
+    "blurOptional": true
+  }
+}
