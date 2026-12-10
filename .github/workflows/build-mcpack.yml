@@ -1,0 +1,34 @@
+name: Build Elvion Client
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "behavior_pack/**"
+      - ".github/workflows/build-mcpack.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate pack files
+        run: |
+          python -m json.tool behavior_pack/manifest.json > /dev/null
+          node --check behavior_pack/scripts/main.js
+
+      - name: Package behavior pack
+        run: |
+          cd behavior_pack
+          zip -r ../Elvion-Client.mcpack .
+
+      - name: Upload installable pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elvion-Client-mcpack
+          path: Elvion-Client.mcpack
+          if-no-files-found: error
+          retention-days: 30
