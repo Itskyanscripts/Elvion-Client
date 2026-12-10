@@ -1,0 +1,18 @@
+{
+  "app": "Waypoint Book",
+  "features": [
+    "Create a waypoint from current coordinates when supported",
+    "Manually enter coordinates",
+    "Rename, recolor, edit, and delete waypoints",
+    "Show distance to saved waypoint",
+    "Group waypoints with tags",
+    "Export and import waypoint data where supported"
+  ],
+  "settings": {
+    "beamStyle": ["Vertical Beam", "Marker", "Minimal"],
+    "showDistance": true,
+    "showCoordinates": true,
+    "maxVisibleWaypoints": { "min": 1, "max": 30, "default": 8 },
+    "markerScale": { "min": 50, "max": 150, "default": 100 }
+  }
+}
