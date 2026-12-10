@@ -3,6 +3,7 @@ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 
 const WAYPOINTS_KEY = "elvion:waypoints";
 const MAX_WAYPOINTS = 30;
+const APPS = ["Waypoint Book", "Coordinate Finder", "Quick Status"];
 
 function getWaypoints(player) {
   try {
@@ -32,20 +33,19 @@ async function showForm(player, form) {
   }
 }
 
+// Startup: choose an app first, then explicitly press Launch.
 async function openLauncher(player) {
-  const form = new ActionFormData()
+  const response = await showForm(player, new ModalFormData()
     .title("§5ELVION CLIENT")
-    .body("§7Select a tool to launch.")
-    .button("§dWaypoint Book\n§8Save and review locations")
-    .button("§dCoordinate Finder\n§8View your current position")
-    .button("§dQuick Status\n§8Player and world information");
+    .dropdown("Select an app", APPS, 0)
+    .submitButton("LAUNCH"));
 
-  const response = await showForm(player, form);
   if (!response || response.canceled) return;
+  const selected = Number(response.formValues?.[0] ?? 0);
 
-  if (response.selection === 0) return openWaypointBook(player);
-  if (response.selection === 1) return openCoordinates(player);
-  if (response.selection === 2) return openQuickStatus(player);
+  if (selected === 0) return openWaypointBook(player);
+  if (selected === 1) return openCoordinates(player);
+  if (selected === 2) return openQuickStatus(player);
 }
 
 async function openCoordinates(player) {
@@ -63,7 +63,7 @@ async function openCoordinates(player) {
 async function openQuickStatus(player) {
   const response = await showForm(player, new ActionFormData()
     .title("§5QUICK STATUS")
-    .body(`Player: ${player.name}\n${positionText(player)}\n\n§dElvion Client v1.0.0\n§7Supported Bedrock Script API`)
+    .body(`Player: ${player.name}\n${positionText(player)}\n\n§dElvion Client v1.0.1\n§7Supported Bedrock Script API`)
     .button("Back to Elvion"));
 
   if (response && !response.canceled) return openLauncher(player);
