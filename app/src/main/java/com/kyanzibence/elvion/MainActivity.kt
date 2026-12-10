@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.Build
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
@@ -69,7 +70,8 @@ class MainActivity : Activity() {
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:$packageName")))
             return
         }
-        startForegroundService(Intent(this,OverlayService::class.java).putExtra("module",selected))
+        val serviceIntent = Intent(this,OverlayService::class.java).putExtra("module",selected)
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(serviceIntent) else startService(serviceIntent)
         Toast.makeText(this,"$selected launched",Toast.LENGTH_SHORT).show()
         finish()
     }
