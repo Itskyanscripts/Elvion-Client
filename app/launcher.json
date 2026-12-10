@@ -1,0 +1,39 @@
+{
+  "client": "Elvion Client",
+  "creator": "KyanziMC",
+  "target": "Minecraft Bedrock 1.26+",
+  "startupScreen": "launcher",
+  "showOnlyLauncherAtStartup": true,
+  "launcher": {
+    "title": "ELVION CLIENT",
+    "subtitle": "Choose an app to launch",
+    "primaryAction": "Launch",
+    "apps": [
+      "HUD Studio",
+      "Visual Settings",
+      "Visible Block Highlighter",
+      "Waypoint Book",
+      "Performance Center",
+      "Resource Pack Manager",
+      "Profiles",
+      "Settings"
+    ]
+  },
+  "platformModes": {
+    "mobile": {
+      "name": "Mobile Mode",
+      "largeTouchTargets": true,
+      "floatingShortcuts": true,
+      "draggableShortcuts": true,
+      "layoutLock": true,
+      "thumbFriendlyLayout": true
+    },
+    "windows": {
+      "name": "Windows Mode",
+      "compactPanels": true,
+      "mouseNavigation": true,
+      "keyboardShortcuts": true,
+      "resizablePanels": true
+    }
+  }
+}
