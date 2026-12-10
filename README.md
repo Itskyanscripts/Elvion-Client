@@ -1,30 +1,20 @@
 # Elvion Client
 
-**By KyanziMC** · Minecraft Bedrock Edition · Mobile + Windows · Target: 1.26+
+**A standalone Android companion app (APK), not a Minecraft mod or addon.**
 
-Elvion is a dark, glass-inspired Bedrock companion UI concept focused on supported visual customization, HUD tools, world utilities, and performance-friendly settings.
+By KyanziMC / ItsKyanBence.
 
-## First screen
-When Elvion opens in-game, the user sees only:
-1. The Elvion app icon and title.
-2. An app selector dropdown.
-3. A **Launch** button.
+## Features
+- Select Quick Panel, Session Notes, or Tap Counter in the app.
+- Press **LAUNCH** to show the selected draggable purple floating panel.
+- Minimize or close the panel.
+- Uses Android's official Display over other apps permission.
 
-Choosing an app and pressing Launch opens that app's own screen. The launcher is the startup screen; the full dashboard is not shown until an app is launched.
+## Build
+Open the **Actions** tab, run **Build Elvion Android APK**, then download the **Elvion-Client-APK** artifact from the successful workflow run. The APK is built at `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Layout modes
-- **Mobile Mode:** large touch targets, thumb-friendly panels, draggable floating shortcuts, hold/toggle shortcut behavior, and layout lock.
-- **Windows Mode:** compact panels, mouse navigation, resizable sections, and configurable keyboard shortcuts.
+## Use
+Install the APK, open Elvion, choose a module and press LAUNCH. Allow **Display over other apps**, return to Elvion and press LAUNCH again. Open Minecraft Bedrock; the panel floats above it.
 
-## Planned apps
-- HUD Studio
-- Visual Settings
-- Visible Block Highlighter
-- Waypoint Book
-- Performance Center
-- Resource Pack Manager
-- Profiles
-- Settings
-
-## Important compatibility note
-This repository starts with the UI/UX specification and configuration scaffold. A visual menu prototype is not yet a working in-game Bedrock screen. Runtime features must be implemented only through supported Bedrock resource-pack / Script API capabilities and tested on each target version. No process injection, memory modification, hidden-block X-ray, hidden base/stash detection, or automated PvP cheating is included.
+## Limits
+This is a companion overlay. It does not inject into Minecraft, read protected game memory, automate gameplay, or bypass server rules/anti-cheat. It displays only its own controls and information. Android requires the user to grant overlay permission.
